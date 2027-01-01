@@ -35,8 +35,8 @@ PBP_COLUMNS = [
 ]
 
 SCHED_COLUMNS = [
-    "game_id", "season", "game_type", "home_team", "away_team",
-    "home_score", "away_score", "result",
+    "game_id", "season", "week", "gameday", "game_type",
+    "home_team", "away_team", "home_score", "away_score", "result",
     "home_rest", "away_rest", "div_game", "spread_line",
 ]
 
