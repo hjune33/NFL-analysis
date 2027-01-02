@@ -1,0 +1,21 @@
+{
+  "home_advantage": {
+    "home_wins": 1437,
+    "away_wins": 1192,
+    "ties": 10,
+    "home_win_rate": 54.7,
+    "seasons": "2016~2025"
+  },
+  "turnover_win_rates": {
+    "0": 72.2,
+    "1": 53.7,
+    "2": 37.3,
+    "3": 21.2
+  },
+  "correlations": {
+    "turnover": -0.371,
+    "penalty": -0.063,
+    "passing_yards": 0.068,
+    "third_down_rate": 0.29
+  }
+}

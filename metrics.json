@@ -1,0 +1,14 @@
+{
+  "seasons": "2016~2025",
+  "n_games": 2639,
+  "baseline_home_pct": 54.5,
+  "explanation_acc_pct": 70.2,
+  "prediction_acc_full_pct": 69.3,
+  "prediction_acc_no_spread_pct": 54.7,
+  "coefficients": {
+    "turnover": -0.892,
+    "passing_yards": 0.025,
+    "penalty": -0.122,
+    "third_down_rate": 0.615
+  }
+}

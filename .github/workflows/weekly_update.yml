@@ -1,0 +1,58 @@
+name: Weekly data refresh
+
+# 매주 자동으로 데이터를 수집·검증·재학습하고, 갱신된 산출물을 커밋한다.
+# 이 파이프라인이 실패하면(예: 데이터 품질 검증 실패) GitHub가 알림을 보낸다 = 모니터링.
+on:
+  schedule:
+    # 매주 화요일 12:37 UTC (= 화요일 21:37 KST). NFL 경기는 일~월에 열리므로
+    # 화요일에 새 결과가 반영된 데이터를 받는다. (:00은 GitHub 혼잡을 피해 37분)
+    - cron: "37 12 * * 2"
+  workflow_dispatch: {}   # 수동 실행 버튼 (Actions 탭에서 바로 돌릴 수 있음)
+
+# 앞선 실행이 아직 돌고 있으면 겹치지 않게 취소 (중복 실행 방지)
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+
+# 갱신된 산출물을 레포에 커밋/푸시하려면 쓰기 권한이 필요
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip            # 의존성 캐시로 실행 속도 ↑
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline (수집 · 검증 · 적재)
+        run: python pipeline.py --start 2016 --end 2025
+        # pipeline.py는 데이터 품질 검증 실패 시 exit 1 -> 이 단계에서 잡 실패 = 알림
+
+      - name: Train models (model.py)
+        run: python model.py
+
+      - name: Build dashboard artifacts (report.py)
+        run: python report.py
+
+      - name: Commit refreshed artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics.json app_data.json model_pregame.pkl *.png
+          # 바뀐 게 없으면 커밋을 건너뛴다 (매주 무의미한 빈 커밋 방지)
+          if git diff --staged --quiet; then
+            echo "변경 사항 없음 - 커밋 건너뜀"
+          else
+            git commit -m "chore: weekly data refresh [skip ci]"
+            git push
+          fi
