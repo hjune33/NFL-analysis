@@ -17,5 +17,456 @@
     "penalty": -0.063,
     "passing_yards": 0.068,
     "third_down_rate": 0.29
+  },
+  "factor_series": {
+    "turnover": [
+      {
+        "label": "0",
+        "win_rate": 72.2
+      },
+      {
+        "label": "1",
+        "win_rate": 53.7
+      },
+      {
+        "label": "2",
+        "win_rate": 37.3
+      },
+      {
+        "label": "3",
+        "win_rate": 21.2
+      },
+      {
+        "label": "4",
+        "win_rate": 9.9
+      }
+    ],
+    "third_down": [
+      {
+        "label": "0-30%",
+        "win_rate": 32.1
+      },
+      {
+        "label": "30-38%",
+        "win_rate": 45.0
+      },
+      {
+        "label": "38-47%",
+        "win_rate": 56.0
+      },
+      {
+        "label": "47%+",
+        "win_rate": 66.7
+      }
+    ],
+    "passyard": [
+      {
+        "label": "0-176",
+        "win_rate": 43.8
+      },
+      {
+        "label": "176-221",
+        "win_rate": 47.0
+      },
+      {
+        "label": "221-272",
+        "win_rate": 52.5
+      },
+      {
+        "label": "272+",
+        "win_rate": 53.1
+      }
+    ],
+    "penalty": [
+      {
+        "label": "0-4",
+        "win_rate": 53.1
+      },
+      {
+        "label": "4-6",
+        "win_rate": 51.0
+      },
+      {
+        "label": "6-8",
+        "win_rate": 48.4
+      },
+      {
+        "label": "8+",
+        "win_rate": 45.2
+      }
+    ]
+  },
+  "season_trends": [
+    {
+      "season": 2016,
+      "home_win_rate": 57.9,
+      "avg_turnover": 1.34
+    },
+    {
+      "season": 2017,
+      "home_win_rate": 56.6,
+      "avg_turnover": 1.35
+    },
+    {
+      "season": 2018,
+      "home_win_rate": 60.2,
+      "avg_turnover": 1.36
+    },
+    {
+      "season": 2019,
+      "home_win_rate": 51.8,
+      "avg_turnover": 1.4
+    },
+    {
+      "season": 2020,
+      "home_win_rate": 49.8,
+      "avg_turnover": 1.3
+    },
+    {
+      "season": 2021,
+      "home_win_rate": 51.7,
+      "avg_turnover": 1.29
+    },
+    {
+      "season": 2022,
+      "home_win_rate": 56.1,
+      "avg_turnover": 1.3
+    },
+    {
+      "season": 2023,
+      "home_win_rate": 55.5,
+      "avg_turnover": 1.35
+    },
+    {
+      "season": 2024,
+      "home_win_rate": 53.3,
+      "avg_turnover": 1.21
+    },
+    {
+      "season": 2025,
+      "home_win_rate": 53.9,
+      "avg_turnover": 1.16
+    }
+  ],
+  "team_stats": {
+    "ARI": {
+      "games": 165,
+      "win_rate": 37.0,
+      "avg_turnover": 1.36,
+      "avg_third_down_rate": 37.9,
+      "avg_pass_yards": 238.9
+    },
+    "ATL": {
+      "games": 165,
+      "win_rate": 46.1,
+      "avg_turnover": 1.27,
+      "avg_third_down_rate": 40.3,
+      "avg_pass_yards": 257.0
+    },
+    "BAL": {
+      "games": 165,
+      "win_rate": 62.4,
+      "avg_turnover": 1.18,
+      "avg_third_down_rate": 41.8,
+      "avg_pass_yards": 220.4
+    },
+    "BUF": {
+      "games": 163,
+      "win_rate": 64.4,
+      "avg_turnover": 1.24,
+      "avg_third_down_rate": 43.1,
+      "avg_pass_yards": 235.7
+    },
+    "CAR": {
+      "games": 165,
+      "win_rate": 37.0,
+      "avg_turnover": 1.48,
+      "avg_third_down_rate": 36.0,
+      "avg_pass_yards": 220.6
+    },
+    "CHI": {
+      "games": 165,
+      "win_rate": 41.2,
+      "avg_turnover": 1.35,
+      "avg_third_down_rate": 36.9,
+      "avg_pass_yards": 216.2
+    },
+    "CIN": {
+      "games": 164,
+      "win_rate": 43.3,
+      "avg_turnover": 1.23,
+      "avg_third_down_rate": 39.1,
+      "avg_pass_yards": 254.2
+    },
+    "CLE": {
+      "games": 164,
+      "win_rate": 36.0,
+      "avg_turnover": 1.62,
+      "avg_third_down_rate": 35.5,
+      "avg_pass_yards": 227.0
+    },
+    "DAL": {
+      "games": 165,
+      "win_rate": 58.2,
+      "avg_turnover": 1.24,
+      "avg_third_down_rate": 42.7,
+      "avg_pass_yards": 259.3
+    },
+    "DEN": {
+      "games": 165,
+      "win_rate": 46.1,
+      "avg_turnover": 1.39,
+      "avg_third_down_rate": 35.9,
+      "avg_pass_yards": 228.8
+    },
+    "DET": {
+      "games": 165,
+      "win_rate": 48.5,
+      "avg_turnover": 1.17,
+      "avg_third_down_rate": 40.3,
+      "avg_pass_yards": 263.3
+    },
+    "GB": {
+      "games": 163,
+      "win_rate": 60.1,
+      "avg_turnover": 0.94,
+      "avg_third_down_rate": 41.9,
+      "avg_pass_yards": 250.5
+    },
+    "HOU": {
+      "games": 165,
+      "win_rate": 46.7,
+      "avg_turnover": 1.27,
+      "avg_third_down_rate": 37.3,
+      "avg_pass_yards": 241.9
+    },
+    "IND": {
+      "games": 164,
+      "win_rate": 47.0,
+      "avg_turnover": 1.35,
+      "avg_third_down_rate": 39.5,
+      "avg_pass_yards": 236.0
+    },
+    "JAX": {
+      "games": 165,
+      "win_rate": 38.2,
+      "avg_turnover": 1.52,
+      "avg_third_down_rate": 37.5,
+      "avg_pass_yards": 236.3
+    },
+    "KC": {
+      "games": 162,
+      "win_rate": 71.0,
+      "avg_turnover": 1.1,
+      "avg_third_down_rate": 44.4,
+      "avg_pass_yards": 276.9
+    },
+    "LA": {
+      "games": 164,
+      "win_rate": 57.9,
+      "avg_turnover": 1.27,
+      "avg_third_down_rate": 39.1,
+      "avg_pass_yards": 257.0
+    },
+    "LAC": {
+      "games": 149,
+      "win_rate": 53.0,
+      "avg_turnover": 1.15,
+      "avg_third_down_rate": 41.9,
+      "avg_pass_yards": 268.7
+    },
+    "LV": {
+      "games": 99,
+      "win_rate": 38.4,
+      "avg_turnover": 1.53,
+      "avg_third_down_rate": 36.5,
+      "avg_pass_yards": 242.2
+    },
+    "MIA": {
+      "games": 165,
+      "win_rate": 49.7,
+      "avg_turnover": 1.43,
+      "avg_third_down_rate": 35.6,
+      "avg_pass_yards": 240.2
+    },
+    "MIN": {
+      "games": 165,
+      "win_rate": 58.8,
+      "avg_turnover": 1.33,
+      "avg_third_down_rate": 38.3,
+      "avg_pass_yards": 253.9
+    },
+    "NE": {
+      "games": 164,
+      "win_rate": 58.5,
+      "avg_turnover": 1.18,
+      "avg_third_down_rate": 38.7,
+      "avg_pass_yards": 241.0
+    },
+    "NO": {
+      "games": 165,
+      "win_rate": 55.8,
+      "avg_turnover": 1.11,
+      "avg_third_down_rate": 40.4,
+      "avg_pass_yards": 251.7
+    },
+    "NYG": {
+      "games": 165,
+      "win_rate": 33.3,
+      "avg_turnover": 1.36,
+      "avg_third_down_rate": 35.2,
+      "avg_pass_yards": 224.2
+    },
+    "NYJ": {
+      "games": 165,
+      "win_rate": 29.7,
+      "avg_turnover": 1.54,
+      "avg_third_down_rate": 33.6,
+      "avg_pass_yards": 213.8
+    },
+    "PHI": {
+      "games": 163,
+      "win_rate": 61.3,
+      "avg_turnover": 1.25,
+      "avg_third_down_rate": 41.4,
+      "avg_pass_yards": 236.0
+    },
+    "PIT": {
+      "games": 165,
+      "win_rate": 61.2,
+      "avg_turnover": 1.21,
+      "avg_third_down_rate": 40.0,
+      "avg_pass_yards": 241.0
+    },
+    "SEA": {
+      "games": 163,
+      "win_rate": 60.7,
+      "avg_turnover": 1.14,
+      "avg_third_down_rate": 37.3,
+      "avg_pass_yards": 247.6
+    },
+    "SF": {
+      "games": 165,
+      "win_rate": 50.9,
+      "avg_turnover": 1.48,
+      "avg_third_down_rate": 41.6,
+      "avg_pass_yards": 253.3
+    },
+    "TB": {
+      "games": 164,
+      "win_rate": 51.2,
+      "avg_turnover": 1.55,
+      "avg_third_down_rate": 43.0,
+      "avg_pass_yards": 282.3
+    },
+    "TEN": {
+      "games": 165,
+      "win_rate": 47.3,
+      "avg_turnover": 1.25,
+      "avg_third_down_rate": 38.5,
+      "avg_pass_yards": 215.1
+    },
+    "WAS": {
+      "games": 165,
+      "win_rate": 41.2,
+      "avg_turnover": 1.38,
+      "avg_third_down_rate": 36.5,
+      "avg_pass_yards": 232.1
+    }
+  },
+  "predictions": {
+    "week": 17,
+    "games": [
+      {
+        "away": "WAS",
+        "home": "JAX",
+        "spread": 6.5,
+        "home_win_prob": 70.4
+      },
+      {
+        "away": "KC",
+        "home": "LAC",
+        "spread": -7.5,
+        "home_win_prob": 25.5
+      },
+      {
+        "away": "NO",
+        "home": "ATL",
+        "spread": -2.5,
+        "home_win_prob": 41.1
+      },
+      {
+        "away": "SEA",
+        "home": "CAR",
+        "spread": -3.5,
+        "home_win_prob": 35.0
+      },
+      {
+        "away": "IND",
+        "home": "CLE",
+        "spread": 6.5,
+        "home_win_prob": 70.1
+      },
+      {
+        "away": "NYG",
+        "home": "DAL",
+        "spread": 3.0,
+        "home_win_prob": 61.2
+      },
+      {
+        "away": "BUF",
+        "home": "MIA",
+        "spread": -16.5,
+        "home_win_prob": 8.1
+      },
+      {
+        "away": "MIN",
+        "home": "NYJ",
+        "spread": -3.5,
+        "home_win_prob": 35.4
+      },
+      {
+        "away": "LA",
+        "home": "TB",
+        "spread": -3.5,
+        "home_win_prob": 35.0
+      },
+      {
+        "away": "PIT",
+        "home": "TEN",
+        "spread": -2.5,
+        "home_win_prob": 39.1
+      },
+      {
+        "away": "LV",
+        "home": "ARI",
+        "spread": -4.5,
+        "home_win_prob": 32.5
+      },
+      {
+        "away": "DET",
+        "home": "CHI",
+        "spread": 6.0,
+        "home_win_prob": 70.9
+      },
+      {
+        "away": "PHI",
+        "home": "SF",
+        "spread": 15.5,
+        "home_win_prob": 89.4
+      },
+      {
+        "away": "DEN",
+        "home": "NE",
+        "spread": -2.5,
+        "home_win_prob": 38.4
+      },
+      {
+        "away": "HOU",
+        "home": "GB",
+        "spread": 3.5,
+        "home_win_prob": 59.2
+      }
+    ]
   }
 }
