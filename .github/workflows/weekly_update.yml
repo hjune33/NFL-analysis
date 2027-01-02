@@ -32,7 +32,7 @@ jobs:
           cache: pip            # 의존성 캐시로 실행 속도 ↑
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-pipeline.txt
 
       - name: Run pipeline (수집 · 검증 · 적재)
         run: python pipeline.py --start 2016 --end 2025
