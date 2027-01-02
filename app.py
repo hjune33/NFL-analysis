@@ -18,8 +18,6 @@ import os
 import pandas as pd
 import streamlit as st
 
-import predict  # 이번 주 예측 (model_pregame.pkl 사용)
-
 st.set_page_config(page_title="NFL 데이터 제품", page_icon="🏈", layout="wide")
 
 
@@ -102,23 +100,21 @@ st.write(
 )
 
 # ===================== 이번 주 예측 (데이터 제품 기능) =====================
+# report.py가 미리 계산해 app_data.json에 넣어둔 결과를 읽기만 함 (nfl.db 불필요 -> 배포 안전)
 st.divider()
 st.header("이번 주 경기 예측")
-try:
-    pred = predict.predict_week()
-    if pred is None or pred.empty:
-        st.info("예측할 다가오는 경기가 없습니다 (시즌 종료 등).")
-    else:
-        week = int(pred["week"].iloc[0])
-        st.caption(f"{week}주차 · 학습된 모델이 홈팀 승리확률을 예측")
-        show = pred.assign(
-            경기=pred["away_team"] + " @ " + pred["home_team"],
-            홈_승리확률=pred["home_win_prob"].map(lambda v: f"{v}%" if pd.notna(v) else "보류"),
-        )[["경기", "spread_line", "홈_승리확률"]].rename(columns={"spread_line": "스프레드"})
-        st.dataframe(show, hide_index=True, use_container_width=True)
-        st.caption("※ 앞서 확인했듯 이 예측은 사실상 '베팅 시장의 견해'를 반영한 것에 가깝습니다. (정직한 예측)")
-except FileNotFoundError:
-    st.info("예측 모델이 없습니다. `python model.py` 를 먼저 실행하세요.")
+pred = app_data.get("predictions", {"week": None, "games": []})
+if not pred.get("games"):
+    st.info("예측할 다가오는 경기가 없습니다 (시즌 종료 등).")
+else:
+    st.caption(f"{pred['week']}주차 · 학습된 모델이 홈팀 승리확률을 예측")
+    rows = [{
+        "경기": f"{g['away']} @ {g['home']}",
+        "스프레드": g["spread"],
+        "홈 승리확률": f"{g['home_win_prob']}%" if g["home_win_prob"] is not None else "보류",
+    } for g in pred["games"]]
+    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.caption("※ 앞서 확인했듯 이 예측은 사실상 '베팅 시장의 견해'를 반영한 것에 가깝습니다. (정직한 예측)")
 
 # ===================== 인터랙티브 조회 =====================
 st.divider()

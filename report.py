@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 import features as F
+import predict as P
 
 APP_DATA_PATH = "app_data.json"
 
@@ -92,6 +93,23 @@ def make_charts(factor_table: pd.DataFrame, corrs: pd.Series) -> None:
     plt.close()
 
 
+def build_predictions() -> dict:
+    """이번 주 경기 예측을 미리 계산해 작게 저장 (app은 nfl.db 없이 이걸 읽음)."""
+    pred = P.predict_week()
+    if pred is None or pred.empty:
+        return {"week": None, "games": []}
+    games = []
+    for _, r in pred.iterrows():
+        prob = r["home_win_prob"]
+        games.append({
+            "away": r["away_team"],
+            "home": r["home_team"],
+            "spread": None if pd.isna(r["spread_line"]) else float(r["spread_line"]),
+            "home_win_prob": None if pd.isna(prob) else float(prob),
+        })
+    return {"week": int(pred["week"].iloc[0]), "games": games}
+
+
 def run():
     pbp, sched = F.load_tables()
     factor_table = F.build_factor_table(pbp, sched)
@@ -101,6 +119,7 @@ def run():
         "home_advantage": home_advantage(sched),
         "turnover_win_rates": turnover_win_rates(factor_table),
         "correlations": {k: round(float(v), 3) for k, v in corrs.items()},
+        "predictions": build_predictions(),
     }
     with open(APP_DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(app_data, f, ensure_ascii=False, indent=2)
